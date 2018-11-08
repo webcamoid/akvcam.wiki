@@ -1,6 +1,9 @@
 **In Progress**
 
 Programs that detects the webcams by listing USB devices will be not able to detect the webcam, but it could be possible in a future.  
+
+Sometimes a capture program will only pick the default pixel format, and if don't like it throw and error and will not capture nothing, in those cases try changing the order of the pixel formats, and create a device that fulfills the specific needs of that program.  
+
 Following is the compatibility table for the driver:
 
 :green_heart: Works  
@@ -21,10 +24,10 @@ Following is the compatibility table for the driver:
         <tr><td>fswebcam</td><td>:green_heart:</td><td></td></tr>
         <tr><td>Google Chrome Adobe Flash Player</td><td>:green_heart:</td><td></td></tr>
         <tr><td>Google Chrome HTML5</td><td>:green_heart:</td><td></td></tr>
-        <tr><td>GStreamer</td><td></td><td></td></tr>
+        <tr><td>GStreamer</td><td>:green_heart:</td><td></td></tr>
         <tr><td>guvcview</td><td>:green_heart:</td><td></td></tr>
-        <tr><td>HasciiCam</td><td></td><td></td></tr>
-        <tr><td>Kamerka</td><td></td><td></td></tr>
+        <tr><td>HasciiCam</td><td>:green_heart:</td><td></td></tr>
+        <tr><td>Kamerka</td><td>:green_heart:</td><td></td></tr>
         <tr><td>Kamoso</td><td>:green_heart:</td><td></td></tr>
         <tr><td>mplayer</td><td>:green_heart:</td><td></td></tr>
         <tr><td>Open Broadcaster Software (OBS)</td><td></td><td></td></tr>
