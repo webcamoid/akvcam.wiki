@@ -16,26 +16,26 @@ Following is the compatibility table for the driver:
         <tr><td>Cheese</td><td>:green_heart:</td><td></td></tr>
         <tr><td>ffmpeg</td><td>:green_heart:</td><td></td></tr>
         <tr><td>ffplay</td><td>:green_heart:</td><td></td></tr>
-        <tr><td>Firefox Adobe Flash Player</td><td></td><td></td></tr>
-        <tr><td>Firefox HTML5</td><td></td><td></td></tr>
-        <tr><td>fswebcam</td><td></td><td></td></tr>
-        <tr><td>Google Chrome Adobe Flash Player</td><td></td><td></td></tr>
-        <tr><td>Google Chrome HTML5</td><td></td><td></td></tr>
+        <tr><td>Firefox Adobe Flash Player</td><td>:green_heart:</td><td></td></tr>
+        <tr><td>Firefox HTML5</td><td>:green_heart:</td><td></td></tr>
+        <tr><td>fswebcam</td><td>:green_heart:</td><td></td></tr>
+        <tr><td>Google Chrome Adobe Flash Player</td><td>:green_heart:</td><td></td></tr>
+        <tr><td>Google Chrome HTML5</td><td>:green_heart:</td><td></td></tr>
         <tr><td>GStreamer</td><td></td><td></td></tr>
         <tr><td>guvcview</td><td>:green_heart:</td><td></td></tr>
         <tr><td>HasciiCam</td><td></td><td></td></tr>
         <tr><td>Kamerka</td><td></td><td></td></tr>
         <tr><td>Kamoso</td><td>:green_heart:</td><td></td></tr>
-        <tr><td>mplayer</td><td></td><td></td></tr>
+        <tr><td>mplayer</td><td>:green_heart:</td><td></td></tr>
         <tr><td>Open Broadcaster Software (OBS)</td><td></td><td></td></tr>
         <tr><td>OpenCV</td><td></td><td></td></tr>
-        <tr><td>Opera Adobe Flash Player</td><td></td><td></td></tr>
-        <tr><td>Opera HTML5</td><td></td><td></td></tr>
+        <tr><td>Opera Adobe Flash Player</td><td>:green_heart:</td><td></td></tr>
+        <tr><td>Opera HTML5</td><td>:green_heart:</td><td></td></tr>
         <tr><td>QtCAM</td><td></td><td></td></tr>
         <tr><td>qv4l2</td><td>:green_heart:</td><td></td></tr>
         <tr><td>Skype</td><td></td><td></td></tr>
         <tr><td>VirtualBox</td><td></td><td></td></tr>
-        <tr><td>VLC</td><td></td><td></td></tr>
+        <tr><td>VLC</td><td>:green_heart:</td><td></td></tr>
         <tr><td>Webcamoid</td><td>:green_heart:</td><td></td></tr>
         <tr><td>Wine</td><td></td><td></td></tr>
         <tr><td>Zart</td><td></td><td></td></tr>
