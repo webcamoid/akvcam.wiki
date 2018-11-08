@@ -7,7 +7,6 @@ Sometimes a capture program will only pick the default pixel format, and if don'
 Following is the compatibility table for the driver:
 
 :green_heart: Works  
-:yellow_heart: Works under some conditions  
 :heart: Does not works
 
 <table>
