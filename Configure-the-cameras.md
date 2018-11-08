@@ -13,7 +13,7 @@ The driver reads it setting from _/etc/akvcam/config.ini_ file by default, this 
     sudo touch /etc/akvcam/config.ini
     sudo chown -vf 600 /etc/akvcam/config.ini
 
-Is highly recommendable to only allow root to have read/write permissions, and revoke all permissions for other users.  
+Is highly recommended to only allow root to have read/write permissions, and revoke all permissions for other users.  
 
 Before continue, let make it clear that the order of the sections (those enclosed between **[ ]**) or it's fields (those lines in the form of **key = value**) does not matters, we are just putting it in natural order to make it easier to understand.  
 
@@ -51,4 +51,68 @@ First at all you must create a _[Cameras]_ section and set the number of webcams
 
 ## Defining the formats ##
 
-**In Progress**
+Each device must also define the pixel formats, resolutions and frame rates for capture/output. There are a few well defined but very popular pixel formats supported.  
+
+For **Capture** devices:
+
+* RGB32
+* RGB24
+* RGB16
+* RGB15
+* BGR32
+* BGR24
+* UYVY
+* YUY2
+
+For **Output** devices:
+
+* RGB24
+* BGR24
+
+**Output** devices support less pixel formats because the driver needs to convert the frames to the format configured in the **Capture** device, more formats could be added in the future.  
+Similar to what we did with **Devices** section, we can define the formats as follows:
+
+    [Formats]
+    formats/size = 2
+    
+    formats/1/format = YUY2
+    formats/1/width = 640
+    formats/1/height = 480
+    formats/1/fps = 30
+    
+    formats/2/format = RGB24, YUY2
+    formats/2/width = 640
+    formats/2/height = 480
+    formats/2/fps = 20/1, 15/2
+
+**format** can be set to any pixel format we been talk before, then set the frame resolution with **width** and **height**, **fps** sets the frame rate and it can be either a positive integer number or a positive fraction in the form **numerator/denominator**.  
+
+You may be noted that the second format has comma separated values, this is because you can actually define many formats with similar properties at once with just a minimal number of lines. The driver will combine the values, so for format 2 in this example you get the following formats:
+
+* RGB24 640x480 20  FPS
+* RGB24 640x480 7.5 FPS
+* YUY2  640x480 20  FPS
+* YUY2  640x480 7.5 FPS
+
+If you want a good compatibility with many capture programs you must provide at least the YUY2 640x480 format in your **Capture** devices. First format defined is the default frame format for capture/output, and that's the format that will be used for cat/echo with **rw** mode.
+
+## Connecting the devices ##
+
+We have defined to the devices and formats used by them, we already have a functional system, but at this point if you try to send frames to the **Output** devices you will not get any reaction in **Capture** devices, this is because the devices are not connected and **Output** devices has not any idea where they must send the incoming frames. We define connections as follows:
+
+    [Connections]
+    connections/size = 1
+    connections/1/connection = 1:2
+  
+A connection is defined in the form **o:c0:c1:c2:c3:c4:...**, the first number is the index of a **Output** device, the following numbers are **Capture** devices. An **Output** device can be connected to many **Capture** devices, but only one **Output** device can be connected to a **Capture** device.  
+
+Now you have a fully functional system.
+
+## No signal picture ##
+
+When a capture program try to play a **Capture** device but it isn't receiving any frame from a **Output** device, it will show a random dot pattern, you can change it to show a custom picture instead. You must add the following lines to the settings file:
+
+    [General]
+    default_frame = /etc/akvcam/default_frame.bmp
+
+You must give a full path to a picture file, only 24 bpp and 32 bpp BMP files are supported for the moment.
