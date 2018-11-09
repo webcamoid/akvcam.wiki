@@ -25,6 +25,10 @@ And you can uninstall the driver with:
 
     sudo make uninstall
 
+To load the module on boot you must add **akvcam** to _/etc/modules_ file, and then run:
+
+    sudo depmod
+
 ## Build flags ##
 
 * **KERNEL_DIR**: The path where kernel source are located. Default to _/lib/modules/$(shell uname -r)/build_.
