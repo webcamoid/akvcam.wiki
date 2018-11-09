@@ -28,7 +28,7 @@ And you can uninstall the driver with:
 ## Build flags ##
 
 * **KERNEL_DIR**: The path where kernel source are located. Default to _/lib/modules/$(shell uname -r)/build_.
-* **DESTDIR**: The install prefix of the driver. Default to _/_.
+* **DESTDIR**: The install prefix of the driver, used with **make install**. Default to _/_.
 * **USE_SPARSE=1**: Use sparse to check for errors in source files when building.
 * **SPARSE_MODE**: Mode 1 only check errors when the source file is modified, mode 2 check errors every time the driver is built. Default to 2.
 
