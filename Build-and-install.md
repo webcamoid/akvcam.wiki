@@ -33,6 +33,26 @@ To load the module on boot you must add **akvcam** to _/etc/modules_ file, and t
 
     sudo depmod
 
+## Managing the module with DKMS ##
+
+Alternatively to the install/uninstall step explained before you can install and manage the module using [DKMS](https://github.com/dell/dkms), this way the module will be rebuild automatically every time you update the kernel. To do so, like before, check that there are not any problem building the module:
+
+    cd akvcam/src
+    make
+    make clean
+
+We need the sources directory to be clean, then if everything was right do: 
+
+    sudo mkdir -p /usr/src/akvcam-${VERSION}
+    sudo cp -ar * /usr/src/akvcam-${VERSION}   # <- Inside akvcam/src directory
+    sudo dkms install akvcam/${VERSION}
+
+Replace **${VERSION}** with the actual driver version.
+to uninstall the module do:
+
+    sudo dkms remove akvcam/${VERSION} --all
+    sudo rm -rvf /usr/src/akvcam-${VERSION}
+
 ## Build flags ##
 
 * **KERNEL_DIR**: The path where kernel source are located. Default to _/lib/modules/$(shell uname -r)/build_.
