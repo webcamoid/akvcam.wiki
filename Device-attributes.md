@@ -5,23 +5,29 @@ Virtual devices provide some useful attributes (through sysfs) that you can use 
 
 ## For capture devices ##
 
-- connected_devices **RO**:
-- broadcasters **RO**:
-- brightness **RW**:
-- contrast **RW**:
-- saturation **RW**:
-- hue **RW**:
-- gamma **RW**:
-- hflip **RW**:
-- vflip **RW**:
-- colorfx **RW**:
+- connected_devices **RO**: List of output devices connected to this device.
+- broadcasters **RO**: List of devices sending frames to this device.
+
+This attributes are direct mapping of V4L2 controls:
+
+- brightness **RW**: Change the brightness of the picture.
+- contrast **RW**: Change the contrast of the picture.
+- saturation **RW**: Change the color saturation of the picture.
+- hue **RW**: Rotate the color palette of the picture.
+- gamma **RW**: Apply gamma correction to the picture.
+- hflip **RW**: Flip the picture horizontally.
+- vflip **RW**: Flip the picture vertically.
+- colorfx **RW**: Apply some effects to the image. Possible values: **None**, **Black & White**.
 
 ## For output devices ##
 
-- connected_devices **RO**:
-- listeners **RO**:
-- hflip **RW**:
-- vflip **RW**:
-- aspect_ratio **RW**:
-- scaling **RW**:
-- swap_rgb **RW**:
+- connected_devices **RO**: List of capture devices connected to this device.
+- listeners **RO**: List of devices capturing frames from this device.
+
+This attributes are direct mapping of V4L2 controls:
+
+- hflip **RW**: Flip the picture horizontally.
+- vflip **RW**: Flip the picture vertically.
+- aspect_ratio **RW**: Change the way in which the frames fits in the capture devices. Possible values: **Ignore**, **Keep**, **Expanding**.
+- scaling **RW**: Change the scaling filter. Possible values: **Fast**, **Linear**.
+- swap_rgb **RW**: Swap red and blue channels.
