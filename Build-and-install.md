@@ -29,10 +29,6 @@ And you can uninstall the driver with:
 
     sudo make uninstall
 
-To load the module on boot you must add **akvcam** to _/etc/modules_ file, and then run:
-
-    sudo depmod
-
 ## Managing the module with DKMS ##
 
 Alternatively to the install/uninstall step explained before you can install and manage the module using [DKMS](https://github.com/dell/dkms), this way the module will be rebuild automatically every time you update the kernel. To do so, like before, check that there are not any problem building the module:
