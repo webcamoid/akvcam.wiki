@@ -13,12 +13,24 @@ and unload it with:
 
 The devices will be created as _/dev/videoX_ where **X** is a number between 0 and 63, the number will be assigned automatically by V4L2 and it isn't warranted to be the same on reboot or after plugging a V4L2 compliant device.
 
+## Load on boot ##
+
+To load the module on boot create a _/etc/modules-load.d/akvcam.conf_ file and there write **akvcam**:
+
+    echo akvcam > /etc/modules-load.d/akvcam.conf
+
+And optionally, you can also set the driver parameters in _/etc/modprobe.d/akvcam.conf_ file:
+
+    echo options akvcam key1=val1 key2=val2 > /etc/modprobe.d/akvcam.conf
+
+Replace **keyX=valX** with whatever key=value pair you want to use.
+
 ## Driver parameters ##
 
 This is a list of parameters you can past to the driver when inserting it with insmod.
 
 * **loglevel** (int) : Is an integer number representing a kernel [log level](https://www.linuxtopia.org/online_books/linux_kernel/kernel_configuration/re06.html), you can check the log messages with dmesg. Default to 0 (no messages).
-* **config_file** (string): The full of the setting file to load. Default to _/etc/akvcam/config.ini_.
+* **config_file** (string): The full path of the setting file to load. Default to _/etc/akvcam/config.ini_.
 
 ## Examples ##
 
