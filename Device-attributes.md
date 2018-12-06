@@ -7,6 +7,7 @@ Virtual devices provide some useful attributes (through sysfs) that you can use 
 
 - connected_devices **RO**: List of output devices connected to this device.
 - broadcasters **RO**: List of devices sending frames to this device.
+- modes **RO**: List of supported capture modes.
 
 This attributes are direct mapping of V4L2 controls:
 
@@ -23,6 +24,7 @@ This attributes are direct mapping of V4L2 controls:
 
 - connected_devices **RO**: List of capture devices connected to this device.
 - listeners **RO**: List of devices capturing frames from this device.
+- modes **RO**: List of supported output modes.
 
 This attributes are direct mapping of V4L2 controls:
 
