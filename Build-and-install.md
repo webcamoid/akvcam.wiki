@@ -21,7 +21,11 @@ You can build and install akvcam with the following commands:
     make
     sudo make install
 
-It may return some warnings about unknown symbols in **depmod**, don't worry, the driver will work without problems. You can check the driver is installed with:
+It may return some warnings about unknown symbols in **depmod**, you can run the following command:
+
+    sudo depmod -a
+
+after that, the driver may work without problems. You can check the driver is installed with:
 
     ls /lib/modules/$(uname -r)/extra/akvcam.ko*
 
