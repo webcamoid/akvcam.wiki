@@ -11,7 +11,7 @@ That's why akvcam reads it's setting from a simple straight forward INI like con
 The driver reads it setting from _/etc/akvcam/config.ini_ file by default, this path can be changed using the **config_file** kernel parameter. So you start creating the file with:
 
     sudo touch /etc/akvcam/config.ini
-    sudo chown -vf 600 /etc/akvcam/config.ini
+    sudo chmod -vf 600 /etc/akvcam/config.ini
 
 Is highly recommended to only allow root to have read/write permissions, and revoke all permissions for other users.  
 
