@@ -8,8 +8,9 @@ That's why akvcam reads it's setting from a simple straight forward INI like con
 
 ## The configuration file ##
 
-The driver reads it setting from _/etc/akvcam/config.ini_ file by default, this path can be changed using the **config_file** kernel parameter. So you start creating the file with:
+The driver reads it setting from _/etc/akvcam/config.ini_ file by default, this path can be changed using the **config_file** kernel parameter.  So you start creating the file with:
 
+    sudo mkdir -p /etc/akvcam
     sudo touch /etc/akvcam/config.ini
     sudo chmod -vf 600 /etc/akvcam/config.ini
 
@@ -17,7 +18,9 @@ Is highly recommended to only allow root to have read/write permissions, and rev
 
 Before continue, let make it clear that the order of the sections (those enclosed between **[ ]**) or it's fields (those lines in the form of **key = value**) does not matters, we are just putting it in natural order to make it easier to understand.  
 
-The INI file follows [QSettings file format](https://doc.qt.io/qt-5/qsettings.html).
+The INI file follows [QSettings file format](https://doc.qt.io/qt-5/qsettings.html).  
+
+You can find an example config.ini [here](https://github.com/webcamoid/akvcam/blob/master/share/config_example.ini).
 
 ## Defining the devices ##
 
@@ -104,7 +107,13 @@ We have defined to the devices and formats used by them, we already have a funct
     connections/size = 1
     connections/1/connection = 1:2
   
-A connection is defined in the form **o:c0:c1:c2:c3:c4:...**, the first number is the index of a **Output** device, the following numbers are **Capture** devices. An **Output** device can be connected to many **Capture** devices, but only one **Output** device can be connected to a **Capture** device.  
+A connection is defined in the form **o:c0:c1:c2:c3:c4:...**, the first number is always the index of an **Output** device, the following numbers are **Capture** devices.  
+Connecting the devices in the opposite way, as for example in the form of **c:o0:o1: o2:o3:o4:...**, won't work. The following syntax won't work:
+
+    [Connections]
+    connections/size = 1
+    # This does not works
+    connections/1/connection = 2:1
 
 Now you have a fully functional system.
 
