@@ -24,11 +24,15 @@ You can find an example config.ini [here](https://github.com/webcamoid/akvcam/bl
 
 ## Defining the devices ##
 
-Inside of the file, we start defining the devices. The driver support two types of devices: **Capture** devices and **Output** devices.  
+Inside of the file, we start defining the devices. The driver supports two types of devices: **Capture** devices and **Output** devices.  
 
 **Capture** devices are those which webcam programs will use to capture frames, just like any normal webcam device, when you plug a real webcam into your computer, the system will automatically create a capture device for you, the virtual **Capture** devices emulates that behavior.
 
 **Output** devices are those that will receive frames from a streaming program and redirect them to one or more **Capture** devices.  
+
+The following graph shows the data flow in akvcam and the relation between **Capture** and **Output** devices:
+
+![akvcam](https://user-images.githubusercontent.com/1249885/84311869-6d64d900-ab3a-11ea-9edf-a2fdadb3e6a3.png)
 
 Let see how we create the devices  before going further:
 
