@@ -14,4 +14,4 @@ cd akvcam/src
 sudo insmod akvcam.ko loglevel=7
 ```
 
-Finally, [use] the(https://github.com/webcamoid/akvcam/wiki/Usage-and-examples#examples) virtual cameras as normal.
+Finally, [use](https://github.com/webcamoid/akvcam/wiki/Usage-and-examples#examples) the virtual cameras as normal.
