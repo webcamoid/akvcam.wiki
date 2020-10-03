@@ -47,8 +47,8 @@ We need the sources directory to be clean, then if everything was right do:
     sudo cp -ar * /usr/src/akvcam-${VERSION}   # <- Inside akvcam/src directory
     sudo dkms install akvcam/${VERSION}
 
-Replace **${VERSION}** with the actual driver version.
-to uninstall the module do:
+Replace **${VERSION}** with the actual driver version.  
+To uninstall the module do:
 
     sudo dkms remove akvcam/${VERSION} --all
     sudo rm -rvf /usr/src/akvcam-${VERSION}
