@@ -33,6 +33,21 @@ And you can uninstall the driver with:
 
     sudo make uninstall
 
+**Note**: If you get an error similar to:
+
+```
+  INSTALL /home/user/git/webcamoid/akvcam/src/akvcam.ko
+At main.c:160:
+- SSL error:02001002:system library:fopen:No such file or directory: ../crypto/bio/bss_file.c:69
+- SSL error:2006D080:BIO routines:BIO_new_file:no such file: ../crypto/bio/bss_file.c:76
+sign-file: certs/signing_key.pem: No such file or directory
+  DEPMOD  5.4.0-21-generic
+Warning: modules_install: missing 'System.map' file. Skipping depmod.
+make[1]: Leaving directory '/usr/src/linux-headers-5.4.0-21-generic'
+```
+
+try installing the module with DKMS (bellow section).
+
 ## Managing the module with DKMS ##
 
 Alternatively to the install/uninstall step explained before you can install and manage the module using [DKMS](https://github.com/dell/dkms), this way the module will be rebuild automatically every time you update the kernel. To do so, like before, check that there are not any problem building the module:
