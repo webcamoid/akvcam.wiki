@@ -12,7 +12,7 @@ The driver reads it setting from _/etc/akvcam/config.ini_ file by default, this 
 
     sudo mkdir -p /etc/akvcam
     sudo touch /etc/akvcam/config.ini
-    sudo chmod -vf 600 /etc/akvcam/config.ini
+    sudo chmod -vf 644 /etc/akvcam/config.ini
 
 Is highly recommended to only allow root to have read/write permissions, and revoke all permissions for other users.  
 
