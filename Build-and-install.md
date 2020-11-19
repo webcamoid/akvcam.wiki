@@ -4,7 +4,7 @@ These are the minimum requirements to build the driver:
 
 * [gcc](https://gcc.gnu.org)
 * [make](https://www.gnu.org/software/make)
-* [linux-headers](https://www.kernel.org) >= 3.16.0
+* [linux-headers](https://www.kernel.org) >= 4.4.0
 
 Additional tools that may be useful for development:
 
@@ -37,13 +37,14 @@ Replace **${VERSION}** with the actual driver version.
 
 ## Build flags ##
 
-* **KERNEL_DIR**: The path where kernel source are located. Default to _/lib/modules/$(shell uname -r)/build_.
-* **DESTDIR**: The install prefix of the driver, used with **make install**. Default to _/_.
 * **USE_SPARSE=1**: Use sparse to check for errors in source files when building.
 * **SPARSE_MODE**: Mode 1 only check errors when the source file is modified, mode 2 check errors every time the driver is built. Default to 2.
 
 ## Install flags ##
 
+* **DESTDIR**: Prefix directory for for install. Default to empty string.
+* **PREFIX**: Install directory for driver sources. Default to ${DESTDIR}/usr/src.
+* **INSTALLDIR**: Driver sources directory. Default to ${PREFIX}/akvcam-${VERSION}.
 * **USE_DKMS**: Run DKMS after install/before uninstall.
 
 ## Build and develop with Qt Creator ##
