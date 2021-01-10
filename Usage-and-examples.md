@@ -38,7 +38,7 @@ This is a list of parameters you can past to the driver when inserting it with i
 
 You can use this command to check if the driver is ok:
 
-    v4l2-compliance -d /dev/videoX -f
+    v4l2-compliance -d /dev/videoX -f -s
 
 it will return a bunch of test lines, with 0 failed and 0 warnings at the end.
 
@@ -47,8 +47,6 @@ it will return a bunch of test lines, with 0 failed and 0 warnings at the end.
 You can check if all configured formats and emulated controls are ok with this command:
 
     v4l2-ctl -d /dev/videoX --all
-
-Note that you will not get any emulated control if you enabled **rw** mode.
 
 ### cat and echo ###
 
@@ -68,11 +66,11 @@ You can stream a video (or any input you want) with:
 
     ffmpeg -i video.webm -s 640x480 -r 30 -f v4l2 -vcodec rawvideo -pix_fmt rgb24 /dev/videoX
 
-of course, the **Output** device must be configured to receive RGB24 640x480 30 FPS frames.
+of course, the **Output** device must be configured to receive RGB24 640x480 30 FPS frames and must work in **rw** mode.
 
 ### Streaming with GStreamer ###
 
-We can do the same with GStreamer:
+You can do the same with GStreamer:
 
     gst-launch-1.0 -v videotestsrc ! "video/x-raw,format=RGB,width=640,height=480,framerate=30/1" ! v4l2sink device=/dev/videoX
 
