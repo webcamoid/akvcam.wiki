@@ -19,7 +19,7 @@ You can build and install akvcam with the following commands:
 
     cd akvcam/src
     make
-    sudo make install USE_DKMS=1
+    sudo make dkms_install
 
 after that, the driver may work without problems. You can check the driver is installed with:
 
@@ -27,9 +27,9 @@ after that, the driver may work without problems. You can check the driver is in
 
 And you can uninstall the driver with:
 
-    sudo make uninstall USE_DKMS=1
+    sudo make dkms_uninstall
 
-If you are just packaging akvcam, remove the ```USE_DKMS=1``` flag, and run DKMS manually:
+If you are just packaging akvcam, just use normal ```install/uninstall``` commands, and run DKMS manually:
 
     sudo dkms install akvcam/${VERSION}
 
@@ -45,7 +45,6 @@ Replace **${VERSION}** with the actual driver version.
 * **DESTDIR**: Prefix directory for for install. Default to empty string.
 * **PREFIX**: Install directory for driver sources. Default to ${DESTDIR}/usr/src.
 * **INSTALLDIR**: Driver sources directory. Default to ${PREFIX}/akvcam-${VERSION}.
-* **USE_DKMS**: Run DKMS after install/before uninstall.
 
 ## Build and develop with Qt Creator ##
 
