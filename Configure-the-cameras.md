@@ -54,7 +54,7 @@ Let see how we create the devices  before going further:
 First at all you must create a _[Cameras]_ section and set the number of webcams that will be defined with _cameras/size_, cameras indexes starts with 1. Each camera has the following properties:
 
 * **type**: This can be either **capture** or **output** to define the type of device as we said before. You must have at least one **capture** and one **output** device to have a fully functional system.
-* **mode**: Each device supports 3 streaming modes: **mmap**, **userptr** and **rw**. **mmap** is the most widely supported mode by far, enabling this is more than enough in most cases. **rw** allow you to **echo** or **cat** frames as raw data directly to the device using the default frame format. Enabling **rw** mode will disable emulated camera controls in the **Capture** device (brightness, contrast, saturation, etc.). A device can support all 3 modes at same time.
+* **mode**: Each device supports 3 streaming modes: **mmap**, **userptr**, **dmabuf** and **rw**. **mmap** is the most widely supported mode by far, enabling this is more than enough in most cases. **rw** allow you to **echo** or **cat** frames as raw data directly to the device using the default frame format. A device can support all 4 modes at same time.
 * **description**: The description that will shown to the capture or streaming program.
 * **formats**:  is a comma separated list of index of formats supported by the device, we will talk about this in a moment.
 * **videonr**: Set the device number. If for example **videonr=7** the the device will be created as _/dev/video7_. If **videonr** is already taken, negative or not set, the driver will assign the first free device number.
