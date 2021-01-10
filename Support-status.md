@@ -36,7 +36,7 @@ Following is the compatibility table for the driver:
         <tr><td>QtCAM</td><td>:green_heart:</td><td></td></tr>
         <tr><td>qv4l2</td><td>:green_heart:</td><td></td></tr>
         <tr><td>Skype</td><td>:green_heart:</td><td></td></tr>
-        <tr><td>VirtualBox</td><td>:heart:</td><td>Picture get corrupted, or the program get stuck</td></tr>
+        <tr><td>VirtualBox</td><td>:green_heart:</td><td></td></tr>
         <tr><td>VLC</td><td>:green_heart:</td><td></td></tr>
         <tr><td>Webcamoid</td><td>:green_heart:</td><td></td></tr>
         <tr><td>Wine</td><td>:green_heart:</td><td></td></tr>
