@@ -14,8 +14,6 @@ The driver reads it setting from _/etc/akvcam/config.ini_ file by default, this 
     sudo touch /etc/akvcam/config.ini
     sudo chmod -vf 644 /etc/akvcam/config.ini
 
-Is highly recommended to only allow root to have read/write permissions, and revoke all permissions for other users.  
-
 Before continue, let make it clear that the order of the sections (those enclosed between **[ ]**) or it's fields (those lines in the form of **key = value**) does not matters, we are just putting it in natural order to make it easier to understand.  
 
 The INI file follows [QSettings file format](https://doc.qt.io/qt-5/qsettings.html).  
