@@ -47,7 +47,7 @@ Let see how we create the devices  before going further:
     cameras/2/mode = mmap, rw
     cameras/2/description = Virtual Camera
     cameras/2/formats = 1, 2
-    cameras/1/videonr = 9
+    cameras/2/videonr = 9
 
 First at all you must create a _[Cameras]_ section and set the number of webcams that will be defined with _cameras/size_, cameras indexes starts with 1. Each camera has the following properties:
 
