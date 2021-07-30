@@ -68,16 +68,6 @@ You can stream a video (or any input you want) with:
 
 of course, the **Output** device must be configured to receive RGB24 640x480 30 FPS frames and must work in **rw** mode.
 
-### Streaming with GStreamer ###
-
-You can do the same with GStreamer:
-
-    gst-launch-1.0 -v videotestsrc ! "video/x-raw,format=RGB,width=640,height=480,framerate=30/1" ! v4l2sink device=/dev/videoX
-
-or you can let GStreamer auto configure the output format, and do simply:
-
-    gst-launch-1.0 -v videotestsrc ! v4l2sink device=/dev/videoX
-
 ### Capturing ###
 
 Any capture program will work just fine, here is an example with **ffplay**:
