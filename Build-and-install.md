@@ -48,4 +48,4 @@ Replace **${VERSION}** with the actual driver version.
 
 ## Build and develop with Qt Creator ##
 
-You can open the driver source code as a normal Qt project, to do so just open the _akvcam.pro_ file with Qt Creator and that's it. Qt Creator offers a lot of nice and modern features to improve driver development like static code parsing, error, warning and source tracking, and a lot more.
+You can open the driver source code as a normal Qt project, to do so just open the _CMakeLists.txt_ file with Qt Creator and that's it. Qt Creator offers a lot of nice and modern features to improve driver development like static code parsing, error, warning and source tracking, and a lot more.
