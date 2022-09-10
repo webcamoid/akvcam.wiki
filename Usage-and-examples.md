@@ -17,11 +17,11 @@ The devices will be created as _/dev/videoX_ where **X** is a number between 0 a
 
 To load the module on boot create a _/etc/modules-load.d/akvcam.conf_ file and there write **akvcam**:
 
-    echo akvcam > /etc/modules-load.d/akvcam.conf
+    echo akvcam | sudo tee /etc/modules-load.d/akvcam.conf
 
 And optionally, you can also set the driver parameters in _/etc/modprobe.d/akvcam.conf_ file:
 
-    echo options akvcam key1=val1 key2=val2 > /etc/modprobe.d/akvcam.conf
+    echo options akvcam key1=val1 key2=val2 | sudo tee /etc/modprobe.d/akvcam.conf
 
 Replace **keyX=valX** with whatever key=value pair you want to use.
 
