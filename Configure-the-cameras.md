@@ -60,22 +60,48 @@ First at all you must create a _[Cameras]_ section and set the number of webcams
 ## Defining the formats ##
 
 Each device must also define the pixel formats, resolutions and frame rates for capture/output. There are a few well defined but very popular pixel formats supported.  
+The supported formats are:
 
-For **Capture** devices:
-
-* RGB32
-* RGB24
-* RGB16
-* RGB15
-* BGR32
-* BGR24
-* UYVY
-* YUY2
-
-For **Output** devices:
-
-* RGB24
-* BGR24
+- ABGR32
+- ABGR555
+- ARGB32
+- ARGB555
+- ARGB555X
+- BGR24
+- BGR32
+- BGRA32
+- BGRA555
+- BGRX32
+- BGRX555
+- NV12
+- NV16
+- NV21
+- NV61
+- RGB15
+- RGB16
+- RGB24
+- RGB32
+- RGB555X
+- RGB565X
+- RGBA32
+- RGBA555
+- RGBX32
+- RGBX555
+- UYVY
+- VYUY
+- XBGR32
+- XBGR555
+- XRGB32
+- XRGB555
+- XRGB555X
+- YUV410
+- YUV411P
+- YUV420
+- YUV422P
+- YUY2
+- YVU410
+- YVU420
+- YVYU
 
 **Output** devices support less pixel formats because the driver needs to convert the frames to the format configured in the **Capture** device, more formats could be added in the future.  
 Similar to what we did with **Devices** section, we can define the formats as follows:
