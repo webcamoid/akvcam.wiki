@@ -59,7 +59,7 @@ First at all you must create a _[Cameras]_ section and set the number of webcams
 
 ## Defining the formats
 
-Each device must also define the pixel formats, resolutions and frame rates for capture/output. There are a few well defined but very popular pixel formats supported.  
+Each device must also define the pixel formats, resolutions and frame rates for capture/output.
 These are the supported formats:
 
 - ABGR32
@@ -103,7 +103,6 @@ These are the supported formats:
 - YVU420
 - YVYU
 
-**Output** devices support less pixel formats because the driver needs to convert the frames to the format configured in the **Capture** device, more formats could be added in the future.  
 Similar to what we did with **Devices** section, we can define the formats as follows:
 
     [Formats]
