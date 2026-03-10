@@ -1,12 +1,12 @@
 Please read [Build and install](https://github.com/webcamoid/akvcam/wiki/Build-and-install) page before going further.  
 
-## Before start ##
+## Before start
 
 akvcam is an unorthodox driver, while traditional Linux drivers can be configured using kernel parameters, kernel parameters are not good enough to describe a relatively complex layout without writing a gigantic, unreadable and unmaintainable parameter line, the other option would be passing the parameters through sysfs, but then when would need to create a daemon, play with init systems and that adds more and more layers of problems to the development. The third option would be offering a fixed set of devices and setting, but that would be a lot far from the experience that want to be offered with the driver.  
 
 That's why akvcam reads it's setting from a simple straight forward INI like configuration file, totally discouraged by kernel developers, but this driver is not part of mainline, and we are already breaking a lot of rules, so who cares, we have absolute freedom to do whatever we want with the driver :smile: 
 
-## The configuration file ##
+## The configuration file
 
 The driver reads it setting from _/etc/akvcam/config.ini_ file by default, this path can be changed using the **config_file** kernel parameter.  So you start creating the file with:
 
@@ -20,7 +20,7 @@ The INI file follows [QSettings file format](https://doc.qt.io/qt-5/qsettings.ht
 
 You can find an example config.ini [here](https://github.com/webcamoid/akvcam/blob/master/share/config_example.ini).
 
-## Defining the devices ##
+## Defining the devices
 
 Inside of the file, we start defining the devices. The driver supports two types of devices: **Capture** devices and **Output** devices.  
 
@@ -57,10 +57,10 @@ First at all you must create a _[Cameras]_ section and set the number of webcams
 * **formats**:  is a comma separated list of index of formats supported by the device, we will talk about this in a moment.
 * **videonr**: Set the device number. If for example **videonr=7** the the device will be created as _/dev/video7_. If **videonr** is already taken, negative or not set, the driver will assign the first free device number.
 
-## Defining the formats ##
+## Defining the formats
 
 Each device must also define the pixel formats, resolutions and frame rates for capture/output. There are a few well defined but very popular pixel formats supported.  
-The supported formats are:
+These are the supported formats:
 
 - ABGR32
 - ABGR555
@@ -148,7 +148,30 @@ Connecting the devices in the opposite way, as for example in the form of **c:o0
 
 Now you have a fully functional system.
 
-## No signal picture ##
+## Direct mode
+
+You can also configure the devices in direct mode, the frames are sent from the **Output** device straight to the **Capture** device, without any kind of treatment, giving a higher frame rate than using the normal normal mode.  
+When using the direct mode, **both devices must be configured in direct mode**, and also **both devices must have the same format** (only one allowed), and the **devices configured in direct mode does not offers user controls**.  
+For configuring the devices in direct mode, add the 'direct_mode' property to the cameras as follows:
+
+    [Cameras]
+    cameras/size = 2
+    
+    cameras/1/type = output
+    cameras/1/mode = mmap, userptr, rw
+    cameras/1/description = Virtual Camera (output device)
+    cameras/1/formats = 2
+    cameras/1/videonr = 7
+    cameras/1/direct_mode = true
+
+    cameras/2/type = capture
+    cameras/2/mode = mmap, rw
+    cameras/2/description = Virtual Camera
+    cameras/2/formats = 1, 2
+    cameras/2/videonr = 9
+    cameras/2/direct_mode = true
+
+## No signal picture
 
 When a capture program try to play a **Capture** device but it isn't receiving any frame from a **Output** device, it will show a random dot pattern, you can change it to show a custom picture instead. You must add the following lines to the settings file:
 
