@@ -177,4 +177,4 @@ When a capture program try to play a **Capture** device but it isn't receiving a
     [General]
     default_frame = /etc/akvcam/default_frame.bmp
 
-You must give a full path to a picture file, only 24 bpp and 32 bpp BMP files are supported for the moment.
+You must give a full path to a picture file, only 8 bits palettized (including RLE8), 24 bpp, and 32 bpp BMP files are supported for the moment.
