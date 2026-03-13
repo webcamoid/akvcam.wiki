@@ -147,7 +147,7 @@ Connecting the devices in the opposite way, as for example in the form of **c:o0
 
 Now you have a fully functional system.
 
-## Direct mode
+## Enabling direct mode (Pass-through)
 
 You can also configure the devices in direct mode, the frames are sent from the **Output** device straight to the **Capture** device, without any kind of treatment, giving a higher frame rate than using the normal normal mode.  
 When using the direct mode, **both devices must be configured in direct mode**, and also **both devices must have the same format** (only one allowed), and the **devices configured in direct mode does not offers user controls**.  
